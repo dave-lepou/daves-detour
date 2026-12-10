@@ -29,7 +29,7 @@ export default function Home() {
     <Layout
       title="Dave's Detour"
       hideBackButton
-      subtitle="Welcome to Dave's Detour - a little side road into something completely new for me. Talofa, my name is Dave Lepou, and this blog is where I document my experiences as I learn software development—reflections, challenges, discoveries, and all the things that go wrong (LOL) and the lessons I learn from them!"
+      subtitle="Talofa, I'm Dave Lepou, a proud son of the Pasefika, a full-stack web developer and a Royal New Zealand Navy reservist. Welcome to Dave's Detour, the story of my career change from serviceman to developer. Here you'll find my portfolio, the blog where I share some of my learning from my Dev journey and a bit about who I am and what drives me."
     >
       {/* Centred ~2x Tall Portrait Trading Card */}
       <section
@@ -242,15 +242,23 @@ export default function Home() {
                     Plimmerton, Porirua
                   </p>
                   <p style={{ margin: '0 0 10px' }}>
-                    <strong style={{ color: '#047f5c' }}>Current Study:</strong>{' '}
-                    Dev Academy Aotearoa
+                    <strong style={{ color: '#047f5c' }}>Qualification:</strong>{' '}
+                    NZ Certificate in Applied Software Development (Level 6),
+                    Dev Academy Aotearoa, 2026
+                  </p>
+                  <p style={{ margin: '0 0 10px' }}>
+                    <strong style={{ color: '#047f5c' }}>Background:</strong> 13
+                    years in the Royal NZ Navy, leading, training and coaching
+                    teams
                   </p>
                   <p style={{ margin: '10px 0 0' }}>
                     <strong style={{ color: '#047f5c', display: 'block' }}>
                       A goal I have:
                     </strong>
-                    To complete my study, become a successful software
-                    developer, and create remote freedom for my whānau.
+                    To build apps that make life easier for our people, bringing
+                    my leadership and coaching background into everything I
+                    create and to build a future with freedom and opportunity
+                    for my whānau.
                   </p>
                 </div>
               </div>
