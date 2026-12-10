@@ -247,7 +247,7 @@ export default function ProjectPage() {
               color: '#5debc0',
             }}
           >
-            Key Highlights & Contributions
+            Key Highlights &amp; Contributions
           </h2>
           <ul
             style={{
@@ -263,6 +263,31 @@ export default function ProjectPage() {
               <li key={item}>{item}</li>
             ))}
           </ul>
+
+          {/* Reflections */}
+          {project.reflections && (
+            <>
+              <h2
+                style={{
+                  margin: '0 0 0.5rem',
+                  fontSize: '1.15rem',
+                  fontWeight: 800,
+                  color: '#5debc0',
+                }}
+              >
+                My reflection
+              </h2>
+              <p
+                style={{
+                  margin: '0 0 1.4rem',
+                  lineHeight: 1.7,
+                  color: '#e8fbf5',
+                }}
+              >
+                {project.reflections}
+              </p>
+            </>
+          )}
 
           {/* Tech Stack Pills */}
           <h3
@@ -340,7 +365,7 @@ export default function ProjectPage() {
                     border: '1px solid rgba(93, 235, 192, 0.4)',
                   }}
                 >
-                  {item.title.split('—')[0].trim()}
+                  {item.title.split('-')[0].trim()}
                 </Link>
               )
             })}

@@ -1,6 +1,9 @@
 import Layout from '../components/Layout'
 import BaseballCard from '../components/BaseballCard'
 
+const cvUrl =
+  'https://cwrxiqywmskvzfhcffhl.supabase.co/storage/v1/object/public/Portfolio%20files/David%20Lepou%20CV.pdf'
+
 export default function About() {
   return (
     <Layout
@@ -72,16 +75,16 @@ export default function About() {
                 marginBottom: '1rem',
               }}
             >
-              What i bring
+              What I Bring
             </h2>
 
             <p>
               The Navy taught me to lead, coach, communicate clearly and stay
-              calm under pressure. Those habits shape how I build. I'm more
-              intentional about listening to the people i'm building for,
-              working as part of a team and solving problems step by step. I'm
-              passionate about creating apps that make life easier for our
-              people.
+              calm under pressure. Those habits shape how I build. I&apos;m more
+              intentional about listening to the people I&apos;m building for,
+              working as part of a team and solving problems step by step.
+              I&apos;m passionate about creating apps that make life easier for
+              our people.
             </p>
 
             <h2
@@ -100,12 +103,108 @@ export default function About() {
             <p>
               More than anything,{' '}
               <strong style={{ color: '#7ef5d0' }}>
-                my whānau is my "Why"
+                my whānau is my &quot;Why&quot;
               </strong>
               . Every project I take on is driven by my desire to build
               stability and a bright future for my kids and to show them
-              firsthand that it's never too late to chase a bold new dream.
+              firsthand that it&apos;s never too late to chase a bold new dream.
             </p>
+          </div>
+        </section>
+
+        {/* The Full Detour · Experience & CV Card */}
+        <section
+          style={{
+            backgroundColor: 'rgba(4, 34, 28, 0.88)',
+            border: '1.5px solid rgba(126, 245, 208, 0.45)',
+            borderRadius: '1.5rem',
+            padding: 'clamp(1.5rem, 4vw, 2.5rem)',
+            backdropFilter: 'blur(10px)',
+            boxShadow: '0 14px 36px rgba(0, 0, 0, 0.4)',
+            textAlign: 'center',
+          }}
+        >
+          <h2
+            style={{
+              fontFamily: "'Plus Jakarta Sans', sans-serif",
+              fontSize: 'clamp(1.5rem, 3vw, 2rem)',
+              fontWeight: 700,
+              color: '#fdf8e7',
+              textShadow: '0 2px 10px rgba(4, 127, 92, 0.85)',
+              marginBottom: '1rem',
+            }}
+          >
+            The Full Detour · Experience &amp; CV
+          </h2>
+
+          <p
+            style={{
+              fontFamily: "'Lora', Georgia, serif",
+              fontSize: '1.15rem',
+              lineHeight: 1.85,
+              color: '#ecfdf8',
+              maxWidth: '66ch',
+              margin: '0 auto 1.5rem',
+            }}
+          >
+            Want a closer look at my technical toolkit, personal and Dev Academy
+            Aotearoa projects and leadership background? You can download or
+            view my CV below. I&apos;m actively looking for junior or
+            entry-level full-stack and web development opportunities in{' '}
+            <strong style={{ color: '#7ef5d0' }}>Wellington</strong> or{' '}
+            <strong style={{ color: '#7ef5d0' }}>remote across Aotearoa</strong>
+            .
+          </p>
+
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+              gap: '0.85rem',
+            }}
+          >
+            <a
+              href={`${cvUrl}?download=David-Lepou-CV.pdf`}
+              style={{
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem',
+                padding: '0.65rem 1.4rem',
+                borderRadius: '999px',
+                fontSize: '0.95rem',
+                fontWeight: 800,
+                backgroundColor: '#5debc0',
+                color: '#022c22',
+                textDecoration: 'none',
+                boxShadow: '0 6px 18px rgba(93, 235, 192, 0.35)',
+              }}
+            >
+              Download CV (PDF) ↓
+            </a>
+
+            <a
+              href={cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem',
+                padding: '0.65rem 1.4rem',
+                borderRadius: '999px',
+                fontSize: '0.95rem',
+                fontWeight: 700,
+                backgroundColor: 'rgba(15, 23, 42, 0.85)',
+                color: '#7ef5d0',
+                border: '1.5px solid #5debc0',
+                textDecoration: 'none',
+              }}
+            >
+              View CV in Browser ↗
+            </a>
           </div>
         </section>
 

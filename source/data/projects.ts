@@ -10,6 +10,7 @@ export interface ProjectItem {
   period: string
   summary: string
   highlights: string[]
+  reflections: string
   techStack: string[]
   repoUrl?: string
   liveUrl?: string
@@ -33,6 +34,8 @@ export const portfolioProjects: ProjectItem[] = [
       'Built interactive swipe/match UI with smooth animations using Tailwind CSS.',
       'Supported integrated Supabase authentication, PostgreSQL schema and Row-Level Security (RLS).',
     ],
+    reflections:
+      'Working to build this app whilst remaining aligned to the vision of user experience really helped me to remain locked-in! As the product owner, i felt i was responsible for sustaining that alignment amongst my team members so i floated between back / front-end support. I led the styling of our page using Tailwind CSS along with Kathleen. I also created the swipe-actions and display cards when searching and matching. This project helped me grow in my learning, particularly with Supabase realtime and Tailwind CSS while creating many opportunities to apply my Dev Academy and Personal Project learnings. A new learning was the motion tech stack - for my swipe actions which took me a bit of time because this was a much needed feature for our app. This was extremely fun learning and i am looking forward to future apps where i can apply this new learning.',
     techStack: [
       'React',
       'TypeScript',
@@ -67,13 +70,14 @@ export const portfolioProjects: ProjectItem[] = [
           'PetPals homepage with sign in (Auth0) ability and NavBar to navigate screens, pet images load on to homepage with ability to scroll through different pets',
       },
     ],
+    reflections:
+      'This was an awesome experience, having our Facilitators step-in and provide live examples of how a dev team works in the real world. They acted as the product owner / Agile Facilitator and Git-Keeper, and we were their dev team. They allocated us in teams of two focussing on different areas of the project. My team mate was Josh, an awesome up and coming dev, and we were responsible for Auth: sign in / out and sign up. This was a real battle, because we had only learned Auth a week prior, so we utilised this as more learning and practice. Another requirement was that we had to conduct Auth testing, which we had never done before. Luckily, our facilitators were available for support and we also had a bonus lecture as a resource. Whilst this was a long battle, we finally got there in the end and managed to successfully create logins using AUth0, and all our written tests passed!',
     techStack: ['React', 'TypeScript', 'Auth0', 'Vitest'],
     repoUrl: 'https://github.com/Koanga-2026/PetPals',
   },
   {
     id: 'KinTree',
-    title:
-      'KinTree - Management app for before/after school care providers, including holiday programmes',
+    title: 'KinTree',
     role: 'Full Stack Developer',
     period: 'In progress',
     summary:
@@ -100,6 +104,8 @@ export const portfolioProjects: ProjectItem[] = [
           'Site roster views, clickable profiles with child information and Authorised pick-up list',
       },
     ],
+    reflections:
+      'I actually started planning this app early in my Dev Academy journey, during our Foundations phase and with my bootcamp learning, the rough plan and vision eventuated into weeks of structured planning and wireframing. I had conversations with my facilitator David, who guided me through and prompted some considerations around research, in particular, he mentioned laws around storage of sensitive information which eventually led me to supabase! The planning halted and i spent weeks researching supabase and data sovereignty laws to eventually start my build. I am extremely happy with what i have built so far and am looking forward to finishing this build to ship! Watch this space...',
     techStack: [
       'React',
       'React Native',
