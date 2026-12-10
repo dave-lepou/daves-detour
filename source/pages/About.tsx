@@ -5,7 +5,7 @@ export default function About() {
   return (
     <Layout
       title="About Me & My Why"
-      subtitle="From serving in the Royal New Zealand Navy to chasing a new dream in software development—everything I build is anchored in whānau."
+      subtitle="From serving in the Royal New Zealand Navy to building software for people. Everything I do is anchored in whānau"
     >
       <div className="space-y-10 animate-fade-up">
         {/* Who I Am & My Why Card */}
@@ -46,36 +46,65 @@ export default function About() {
           >
             <p>
               Talofa lava and Kia ora! I’m{' '}
-              <strong style={{ color: '#7ef5d0' }}>Dave Lepou</strong>,
+              <strong style={{ color: '#7ef5d0' }}>Dave Lepou</strong>, a{' '}
+              <strong style={{ color: '#7ef5d0' }}>
+                full-stack web developer
+              </strong>{' '}
               originally from{' '}
               <strong style={{ color: '#7ef5d0' }}>Wainuiomata</strong> and now
               calling{' '}
               <strong style={{ color: '#7ef5d0' }}>Plimmerton, Porirua</strong>{' '}
-              home. I am currently serving in the{' '}
+              home. I’m also a{' '}
               <strong style={{ color: '#7ef5d0' }}>
-                Royal New Zealand Navy
-              </strong>{' '}
-              while transitioning into a brand-new chapter as a{' '}
-              <strong style={{ color: '#7ef5d0' }}>software developer</strong>.
+                Royal New Zealand Navy reservist
+              </strong>
+              , after <strong style={{ color: '#7ef5d0' }}>13 years</strong> of
+              leading teams and coaching people in the Navy.
             </p>
 
+            <h2
+              style={{
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                fontSize: 'clamp(1.5rem, 3vw, 2rem)',
+                fontWeight: 700,
+                color: '#fdf8e7',
+                textShadow: '0 2px 10px rgba(4, 127, 92, 0.85)',
+                marginBottom: '1rem',
+              }}
+            >
+              What i bring
+            </h2>
+
             <p>
-              Stepping into tech is all about{' '}
-              <strong style={{ color: '#7ef5d0' }}>dream chasing</strong> -
-              backing myself to learn new skills from the ground up, embracing
-              the late nights and debugging hurdles, and building genuine,
-              sustainable success in software engineering.
+              The Navy taught me to lead, coach, communicate clearly and stay
+              calm under pressure. Those habits shape how I build. I'm more
+              intentional about listening to the people i'm building for,
+              working as part of a team and solving problems step by step. I'm
+              passionate about creating apps that make life easier for our
+              people.
             </p>
+
+            <h2
+              style={{
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                fontSize: 'clamp(1.5rem, 3vw, 2rem)',
+                fontWeight: 700,
+                color: '#fdf8e7',
+                textShadow: '0 2px 10px rgba(4, 127, 92, 0.85)',
+                marginBottom: '1rem',
+              }}
+            >
+              My Why
+            </h2>
 
             <p>
               More than anything,{' '}
               <strong style={{ color: '#7ef5d0' }}>
-                my family is my "Why"
+                my whānau is my "Why"
               </strong>
-              . Every line of code I write, every challenge I push through and
-              every goal I chase is driven by my desire to build remote freedom,
-              stability and a bright future for my kids - and to show them
-              firsthand that it’s never too late to chase a bold new dream.
+              . Every project I take on is driven by my desire to build
+              stability and a bright future for my kids and to show them
+              firsthand that it's never too late to chase a bold new dream.
             </p>
           </div>
         </section>

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { blogPosts } from '../data/posts'
 import { useAuth } from '../context/AuthContext'
 import AuthModal from './AuthModal'
+import { portfolioProjects } from '../data/projects'
 
 interface LayoutProps {
   title: string
@@ -24,6 +25,7 @@ export default function Layout({
   const { user, signOut } = useAuth()
   const [authOpen, setAuthOpen] = useState(false)
   const [blogMenuOpen, setBlogMenuOpen] = useState(false)
+  const [portfolioMenuOpen, setPortfolioMenuOpen] = useState(false)
   const [activeCategory, setActiveCategory] = useState<
     'tech' | 'core' | 'agile'
   >('tech')
@@ -32,6 +34,7 @@ export default function Layout({
 
   const isHome = location.pathname === '/'
   const isAbout = location.pathname === '/about'
+  const isPortfolio = location.pathname.startsWith('/portfolio')
   const isTalanoa = location.pathname === '/talanoa'
 
   const techPosts = blogPosts.filter((p) => p.category === 'tech')
@@ -45,11 +48,17 @@ export default function Layout({
         ? corePosts
         : agilePosts
 
-  // Close dropdown when clicking outside
+  const closeMenus = () => {
+    setBlogMenuOpen(false)
+    setPortfolioMenuOpen(false)
+  }
+
+  // Close dropdowns when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(event.target as Node)) {
         setBlogMenuOpen(false)
+        setPortfolioMenuOpen(false)
       }
     }
     document.addEventListener('mousedown', handleClickOutside)
@@ -93,7 +102,7 @@ export default function Layout({
         }}
       >
         <div>
-          {/* Top Navigation Bar: Home + About + Blog Dropdown + Auth */}
+          {/* Top Navigation Bar: Home + About + Portfolio Dropdown + Talanoa + Blog Dropdown + Auth */}
           <nav
             ref={navRef}
             aria-label="Primary Navigation"
@@ -124,7 +133,7 @@ export default function Layout({
             >
               <Link
                 to="/"
-                onClick={() => setBlogMenuOpen(false)}
+                onClick={closeMenus}
                 style={{
                   padding: '0.4rem 1rem',
                   borderRadius: '999px',
@@ -144,7 +153,7 @@ export default function Layout({
 
               <Link
                 to="/about"
-                onClick={() => setBlogMenuOpen(false)}
+                onClick={closeMenus}
                 style={{
                   padding: '0.4rem 1rem',
                   borderRadius: '999px',
@@ -162,9 +171,110 @@ export default function Layout({
                 About
               </Link>
 
+              {/* Portfolio Dropdown Trigger */}
+              <div style={{ position: 'relative' }}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPortfolioMenuOpen((prev) => !prev)
+                    setBlogMenuOpen(false)
+                  }}
+                  aria-expanded={portfolioMenuOpen}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    padding: '0.4rem 1rem',
+                    borderRadius: '999px',
+                    fontSize: '0.95rem',
+                    fontWeight: 700,
+                    color:
+                      portfolioMenuOpen || isPortfolio ? '#022c22' : '#e8fbf5',
+                    backgroundColor:
+                      portfolioMenuOpen || isPortfolio
+                        ? '#5debc0'
+                        : 'transparent',
+                    border: 'none',
+                    cursor: 'pointer',
+                    transition: 'all 150ms ease',
+                  }}
+                  className={
+                    portfolioMenuOpen || isPortfolio
+                      ? ''
+                      : 'hover:bg-[#047f5c] hover:text-[#5debc0]'
+                  }
+                >
+                  <span>Portfolio</span>
+                  <span style={{ fontSize: '0.75rem' }}>
+                    {portfolioMenuOpen ? '▲' : '▼'}
+                  </span>
+                </button>
+
+                {/* Dropdown Menu: Portfolio Projects */}
+                {portfolioMenuOpen && (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: 'calc(100% + 0.65rem)',
+                      left: '50%',
+                      transform: 'translateX(-50%)',
+                      width: 'min(360px, 90vw)',
+                      borderRadius: '1rem',
+                      backgroundColor: 'rgba(2, 6, 23, 0.94)',
+                      border: '2px solid #5debc0',
+                      boxShadow:
+                        '0 14px 36px rgba(0, 0, 0, 0.55), 0 0 20px rgba(93, 235, 192, 0.35)',
+                      padding: '0.75rem',
+                      zIndex: 50,
+                    }}
+                  >
+                    <ul
+                      style={{
+                        listStyle: 'none',
+                        margin: 0,
+                        padding: 0,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '0.35rem',
+                      }}
+                    >
+                      {portfolioProjects.map((project) => (
+                        <li key={project.id}>
+                          <Link
+                            to={`/portfolio/${project.id}`}
+                            onClick={closeMenus}
+                            style={{
+                              display: 'flex',
+                              flexDirection: 'column',
+                              gap: '0.15rem',
+                              padding: '0.55rem 0.75rem',
+                              borderRadius: '0.6rem',
+                              textDecoration: 'none',
+                              color: '#e8fbf5',
+                            }}
+                            className="hover:bg-[#047f5c]/60 hover:text-[#5debc0]"
+                          >
+                            <span
+                              style={{ fontSize: '0.92rem', fontWeight: 700 }}
+                            >
+                              → {project.title}
+                            </span>
+                            <span
+                              style={{ fontSize: '0.75rem', color: '#a9f0dc' }}
+                            >
+                              {project.role}
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+
               <Link
                 to="/talanoa"
-                onClick={() => setBlogMenuOpen(false)}
+                onClick={closeMenus}
                 style={{
                   padding: '0.4rem 1rem',
                   borderRadius: '999px',
@@ -186,7 +296,10 @@ export default function Layout({
               <div style={{ position: 'relative' }}>
                 <button
                   type="button"
-                  onClick={() => setBlogMenuOpen((prev) => !prev)}
+                  onClick={() => {
+                    setBlogMenuOpen((prev) => !prev)
+                    setPortfolioMenuOpen(false)
+                  }}
                   aria-expanded={blogMenuOpen}
                   style={{
                     display: 'inline-flex',
@@ -333,7 +446,7 @@ export default function Layout({
                         <li key={post.slug}>
                           <Link
                             to={`/post/${post.slug}`}
-                            onClick={() => setBlogMenuOpen(false)}
+                            onClick={closeMenus}
                             style={{
                               display: 'flex',
                               alignItems: 'center',
@@ -378,7 +491,7 @@ export default function Layout({
                 <button
                   type="button"
                   onClick={() => {
-                    setBlogMenuOpen(false)
+                    closeMenus()
                     signOut()
                   }}
                   title={`Signed in as ${user.email ?? 'member'}`}
@@ -399,7 +512,7 @@ export default function Layout({
                 <button
                   type="button"
                   onClick={() => {
-                    setBlogMenuOpen(false)
+                    closeMenus()
                     setAuthOpen(true)
                   }}
                   style={{
