@@ -91,7 +91,7 @@ export default function ProjectPage() {
                     textDecoration: 'none',
                   }}
                 >
-                  GitHub Repo ↗
+                  Github Repo ↗
                 </a>
               )}
               {project.liveUrl && (
@@ -109,7 +109,9 @@ export default function ProjectPage() {
                     textDecoration: 'none',
                   }}
                 >
-                  Live Site ↗
+                  {project.id === 'tastes-of-the-pasefika'
+                    ? 'Taste of the Pasfika ↗'
+                    : 'Live Site ↗'}
                 </a>
               )}
             </div>

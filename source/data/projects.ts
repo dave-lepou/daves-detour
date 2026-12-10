@@ -76,6 +76,54 @@ export const portfolioProjects: ProjectItem[] = [
     repoUrl: 'https://github.com/Koanga-2026/PetPals',
   },
   {
+    id: 'tastes-of-the-pasefika',
+    title: 'Tastes of the Pasefika',
+    role: 'Solo Full-Stack Developer',
+    period: 'Nov 2026 · Full-Stack Assessment',
+    summary:
+      'A hub for traditional Polynesian recipes—my first full-stack web application built solo and a passed full-stack assessment deployed on Render.',
+    highlights: [
+      'Passed my first full-stack assessment by building the entire stack end-to-end on my own.',
+      'Designed the database schema and built Knex migrations and seed data for traditional Polynesian recipes.',
+      'Built backend API routes tested with Postman and connected React UI components with React Query hooks (useQuery & useMutation) for full CRUD.',
+    ],
+    images: [
+      {
+        url: 'https://cwrxiqywmskvzfhcffhl.supabase.co/storage/v1/object/public/Portfolio%20files/pasefika.png',
+        caption:
+          'Tase of the Pasefika App - about page talking about me and why i built this app',
+      },
+      {
+        url: 'https://cwrxiqywmskvzfhcffhl.supabase.co/storage/v1/object/public/Portfolio%20files/pasefikarecipes.png',
+        caption:
+          'The recipe list from across the Pasefika - you can add your own!!',
+      },
+      {
+        url: 'https://cwrxiqywmskvzfhcffhl.supabase.co/storage/v1/object/public/Portfolio%20files/pasefikaRecipeDetail.png',
+        caption:
+          'A view of a single recipe with the ability to like from your corner of the pacific with the flag buttons and share your memory of the recipe!',
+      },
+      {
+        url: 'https://cwrxiqywmskvzfhcffhl.supabase.co/storage/v1/object/public/Portfolio%20files/pasefikaStories.png',
+        caption:
+          'A place where you can view all recipe stories so that you can reminisce with your brothers and sisters from across the Pasefika',
+      },
+    ],
+    reflections:
+      'This was my first end-to-end full-stack app built completely on my own and passing the assessment gave me a huge boost of confidence. Moving from database migrations and seeds to backend routes, React Query hooks and deploying to Render helped everything click together as a complete system.',
+    techStack: [
+      'React',
+      'TypeScript',
+      'React Query',
+      'Node.js',
+      'Express',
+      'Knex',
+      'Render',
+    ],
+    repoUrl: 'https://github.com/dave-lepou/tastes-of-the-pasefika',
+    liveUrl: 'https://tastes-of-the-pasefika.onrender.com',
+  },
+  {
     id: 'KinTree',
     title: 'KinTree',
     role: 'Full Stack Developer',
